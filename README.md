@@ -1,215 +1,309 @@
-﻿# Advanced Fault-Tolerant Embedded Controller
+# Advanced Fault-Tolerant Embedded Controller
+
+A C-based fault-tolerant embedded controller designed to demonstrate sensor fault detection, system monitoring, redundancy, safe-mode operation, automatic failover, and recovery mechanisms.
+
+The project combines **C, Embedded C, ESP32 virtual hardware, Python, and Streamlit** to explore reliability and fault tolerance in embedded systems.
+
+---
 
 ## Project Overview
 
-An embedded fault-tolerant controller developed using C11, ESP32 virtual hardware, and Python. The system demonstrates sensor monitoring, fault detection, safe-mode recovery, watchdog monitoring, redundant controller failover, communication simulations, and real-time telemetry visualization.
+In critical embedded applications, sensor malfunctions, controller failures, and communication errors can affect overall system operation.
 
-The project explores reliability and fault-handling techniques used in embedded and safety-oriented systems.
+This project explores how an embedded controller can detect faults, respond safely, recover from failures, and maintain operation through a redundant backup controller.
 
-## Objectives
+The system was developed and tested through software simulation and virtual ESP32 hardware integration using Wokwi.
 
-- Monitor sensor readings and detect abnormal values.
-- Implement fault detection and recovery mechanisms.
-- Demonstrate Triple Modular Redundancy (TMR) voting.
-- Monitor controller operation using a watchdog.
-- Simulate hardware and controller failures.
-- Implement primary and backup controller failover.
-- Simulate UART, SPI, and I2C communication.
-- Record system telemetry and fault events.
-- Visualize system behaviour through a Python dashboard.
-- Integrate virtual ESP32 hardware with the C controller.
+## Key Features
 
-## Features
-
-### 1. Sensor Monitoring
-Reads sensor values and checks them against configured operating limits.
-
-### 2. Fault Detection and Safe Mode
-Detects abnormal sensor readings and transitions the controller into a safe state after repeated faults.
-
-### 3. Recovery Mechanism
-Supports recovery when valid sensor readings return.
-
-### 4. Triple Modular Redundancy
-Implements voting logic to demonstrate redundant data validation.
-
-### 5. Watchdog Monitoring
-Monitors controller execution using watchdog functionality.
-
-### 6. Fault Injection
-Simulates sensor and controller failures to validate fault-handling behaviour.
-
-### 7. Redundant Controller
-Implements primary and backup controller logic with automatic failover when primary failure is detected.
-
-### 8. Communication Simulation
-Includes UART, SPI, and I2C communication simulations and communication-error handling.
-
-### 9. Fault Logging and Telemetry
-Records controller states, sensor readings, watchdog status, communication status, and fault events in CSV files.
-
-### 10. Monitoring Dashboard
-A Python Streamlit dashboard visualizes sensor readings, controller status, and fault history.
-
-### 11. Virtual Hardware Integration
-Uses an ESP32 virtual circuit in Wokwi with:
-- Potentiometer for sensor input
-- LED for fault indication
-- Pushbutton for primary-controller failure injection
-- Serial communication with the C controller
-
-A Python serial bridge connects the Wokwi ESP32 output to the C controller.
+- Sensor monitoring and fault detection
+- Triple Modular Redundancy (TMR) voting
+- Watchdog monitoring
+- Fault injection and recovery mechanisms
+- Primary-to-backup controller failover
+- Safe-mode operation and recovery
+- Task scheduling
+- UART, SPI, and I2C communication simulations
+- Fault logging and CSV telemetry
+- Python-based monitoring dashboard
+- ESP32 virtual hardware integration using Wokwi
+- Serial communication between ESP32 and the C controller using a Python bridge
 
 ## System Architecture
 
 ```text
-        WOKWI ESP32 VIRTUAL HARDWARE
-                    |
-          Potentiometer / Button
-                    |
+          ESP32 Virtual Hardware
+                   |
+          Sensor and Button Input
+                   |
              Serial Output
-                    |
+                   |
           Python Serial Bridge
-                    |
-             C Controller
-                    |
-       +------------+-------------+
-       |            |             |
-  Sensor Fault   Watchdog     Fault Injection
-  Detection      Monitoring
-       |            |             |
-       +------------+-------------+
-                    |
-          Redundant Controller
-             PRIMARY / BACKUP
-                    |
-          Telemetry and Logger
-                    |
-                CSV Files
-                    |
-          Python Streamlit
-                Dashboard
+                   |
+          C Fault-Tolerant Controller
+                   |
+        +----------+----------+
+        |                     |
+   Fault Detection       Watchdog
+        |                     |
+        +----------+----------+
+                   |
+          Redundancy Management
+                   |
+          +--------+--------+
+          |                 |
+      Primary           Backup
+      Controller        Controller
+          |                 |
+          +--------+--------+
+                   |
+           Fault Logger
+                   |
+              Telemetry
+                   |
+              CSV Files
+                   |
+          Python Dashboard
+              Streamlit
 ```
+
+## Hardware and Virtual Simulation
+
+The project uses Wokwi to simulate an ESP32 DevKit V1 with:
+
+| Component | ESP32 Pin | Purpose |
+|---|---|---|
+| Potentiometer | GPIO 34 | Simulated sensor input |
+| LED | GPIO 2 | Fault indication |
+| Pushbutton | GPIO 25 | Primary controller failure command |
+
+### Simulation Behaviour
+
+- Normal sensor readings are monitored within the configured operating range of 20–80%.
+- Out-of-range readings trigger fault detection.
+- Repeated sensor failures can cause the controller to enter safe mode.
+- Valid readings allow recovery from sensor-related safe mode.
+- Pressing the virtual pushbutton sends a primary controller failure command.
+- The redundancy manager switches operation to the backup controller.
+
+The ESP32 communicates with the C controller through a Python serial bridge.
+
+## Project Demonstration
+
+Explore the circuit, monitoring dashboard, and simulation results.
+
+### ESP32 Circuit
+
+![Wokwi ESP32 Circuit](media/wokwi_circuit.png)
+
+### Monitoring Dashboard
+
+![Streamlit Dashboard](media/dashboard.png)
+
+### Live Project Demonstration
+
+[Watch the live project demonstration video](media/demo_video.mp4..mp4).
+
+[View all project media](media/README.md).
+
+*Note: Image and video links should match the actual filenames uploaded to the media folder.*
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| C11 / Embedded C | Controller logic |
-| ESP32 | Virtual hardware platform |
-| Wokwi | Hardware simulation |
-| Python | Serial bridge and dashboard |
+| C / Embedded C | Controller development |
+| ESP32 | Virtual hardware integration |
+| Python | Serial communication bridge |
 | Streamlit | Monitoring dashboard |
-| Pandas | Telemetry data processing |
-| Plotly | Dashboard visualization |
+| Pandas | Telemetry data handling |
+| Plotly | Dashboard visualisation |
 | CMake | Build configuration |
-| GCC | C compiler |
-| UART, SPI, I2C | Communication simulations |
+| Ninja | Build system |
+| Wokwi | ESP32 circuit simulation |
+| UART, SPI, I2C | Communication interface simulations |
 
 ## Project Structure
 
 ```text
 Advanced-Fault-Tolerant-Controller/
-|
-|-- include/
-|   |-- controller.h
-|   |-- config.h
-|   |-- telemetry.h
-|   |-- fault_logger.h
-|   |-- redundant_controller.h
-|
-|-- src/
-|   |-- controller.c
-|   |-- live_controller.c
-|   |-- fault_injection.c
-|   |-- redundant_controller.c
-|   |-- fault_logger.c
-|   |-- telemetry.c
-|   |-- watchdog.c
-|   |-- controller_scheduler_demo.c
-|
-|-- tests/
-|-- dashboard.py
-|-- esp32_c_bridge.py
-|-- CMakeLists.txt
-|-- .gitignore
-|-- README.md
+│
+├── include/
+│   ├── config.h
+│   ├── controller.h
+│   ├── fault_injection.h
+│   ├── fault_logger.h
+│   ├── redundant_controller.h
+│   ├── task_scheduler.h
+│   ├── telemetry.h
+│   ├── uart.h
+│   ├── spi.h
+│   └── i2c.h
+│
+├── src/
+│   ├── controller.c
+│   ├── main.c
+│   ├── watchdog.c
+│   ├── fault_injection.c
+│   ├── fault_logger.c
+│   ├── redundant_controller.c
+│   ├── task_scheduler.c
+│   ├── telemetry.c
+│   ├── uart.c
+│   ├── spi.c
+│   ├── i2c.c
+│   └── live_controller.c
+│
+├── tests/
+│   ├── test_controller.c
+│   ├── test_watchdog.c
+│   ├── test_scheduler.c
+│   ├── test_redundant_controller.c
+│   ├── test_fault_logger.c
+│   ├── test_telemetry.c
+│   ├── test_uart.c
+│   ├── test_spi.c
+│   └── test_i2c.c
+│
+├── hardware/
+│   └── wokwi/
+│       ├── diagram.json
+│       ├── platformio.ini
+│       ├── wokwi.toml
+│       └── src/
+│           └── main.cpp
+│
+├── media/
+│   ├── README.md
+│   ├── wokwi_circuit.png
+│   ├── dashboard.png
+│   ├── sensor_monitoring.png
+│   ├── fault_detection.png
+│   ├── backup_failover.png
+│   └── demo_video.mp4
+│
+├── dashboard.py
+├── esp32_c_bridge.py
+├── telemetry.csv
+├── fault_log.csv
+├── CMakeLists.txt
+├── .gitignore
+└── README.md
 ```
 
-Additional test and communication source files are maintained in the project.
-
-## Build and Run
+## Build Instructions
 
 ### Requirements
 
-- GCC
+- GCC compiler
 - CMake
+- Ninja
 - Python 3
-- Wokwi simulator for virtual hardware integration
+- Required Python packages
 
-### Build the C project
+### Build the C Project
+
+Run these commands from the project directory:
 
 ```powershell
 cmake -S . -B build -G Ninja
 cmake --build build
 ```
 
-### Run software tests
+### Run Tests
 
 ```powershell
 ctest --test-dir build --output-on-failure
 ```
 
-### Run the Python dashboard
+The project previously completed a test run with **9 out of 9 tests passing**.
+
+## Run the Monitoring Dashboard
+
+Install the required packages:
 
 ```powershell
 python -m pip install streamlit pandas plotly
+```
+
+Start the dashboard:
+
+```powershell
 python -m streamlit run dashboard.py
 ```
 
-### Virtual ESP32 Integration
+## ESP32 Virtual Hardware Integration
 
-The Wokwi ESP32 simulator provides sensor readings and failure commands through a serial interface. The Python bridge forwards these inputs to the live C controller.
+The virtual hardware firmware and circuit configuration are located in:
 
-The Wokwi firmware and circuit configuration are maintained as part of the virtual hardware integration work.
+```text
+hardware/wokwi/
+```
 
-## Validation and Demonstration
+The Python serial bridge connects the simulated ESP32 to the C controller.
 
-The following behaviours were demonstrated:
+Run the bridge from the project directory:
 
-- Normal sensor readings received by the C controller.
-- Detection of sensor readings outside the configured operating range.
-- Transition into safe mode after repeated sensor faults.
-- Recovery after valid sensor readings return.
-- Primary controller failure triggered through a virtual pushbutton.
-- Automatic switch to the backup controller.
-- Telemetry and fault-log CSV updates.
-- Dashboard display of controller state, active controller, sensor values, and fault history.
+```powershell
+py esp32_c_bridge.py
+```
 
-The software test suite previously reported 9/9 tests passing.
+The Wokwi simulation uses an RFC2217 serial connection on port 4000.
+
+## Validation and Testing
+
+The following behaviours were tested:
+
+1. Normal sensor monitoring.
+2. Detection of out-of-range sensor readings.
+3. Safe-mode activation after repeated sensor failures.
+4. Recovery after valid sensor readings return.
+5. Watchdog monitoring.
+6. Primary controller failure detection.
+7. Automatic switching to the backup controller.
+8. UART, SPI, and I2C communication simulations.
+9. Fault logging and telemetry generation.
+10. Live sensor monitoring through the dashboard.
+
+## Potential Applications
+
+The concepts demonstrated by this project are relevant to:
+
+- **Space Technology:** Satellite monitoring and onboard fault detection.
+- **Aerospace:** Reliable control architectures and fault monitoring.
+- **Industrial Automation:** Equipment monitoring and backup control.
+- **Automotive Systems:** Fault detection and handling in electronic control units.
+
+These are potential application areas. This project is an educational prototype and has not been deployed or certified for safety-critical applications.
 
 ## Project Status
 
-- Software development: Completed
-- Software testing: Completed
-- Virtual hardware integration: Completed
-- Physical ESP32 integration: Planned
+- [x] Software development
+- [x] Fault detection and recovery mechanisms
+- [x] Controller redundancy and failover
+- [x] Communication protocol simulations
+- [x] Fault logging and telemetry
+- [x] Python monitoring dashboard
+- [x] Software testing
+- [x] ESP32 virtual hardware integration using Wokwi
+- [ ] Physical ESP32 hardware integration and validation
 
 ## Future Improvements
 
-- Validate the system using a physical ESP32 development board.
-- Connect real sensors and external fault indicators.
-- Perform hardware-level communication testing.
-- Expand fault injection and recovery scenarios.
-- Improve real-time monitoring and diagnostics.
+- Physical ESP32 hardware integration.
+- Hardware-level fault injection and testing.
+- Real sensor integration.
+- Extended reliability and performance testing.
+- Further improvements to controller recovery and monitoring.
 
 ## Author
 
-Priscilla Queen S E
+**Priscilla Queen S E**
 
-Electronics and Communication Engineering  
-Interests: Embedded Systems, Fault-Tolerant Systems, and Space Technology
+Electronics and Communication Engineering (ECE)
+
+Interested in Embedded Systems, Fault-Tolerant Computing, and Space Technology.
 
 ---
 
-This project is an educational embedded systems prototype. It has not been certified or qualified for safety-critical or flight applications.
+*Developed as an educational engineering project to explore embedded system reliability, fault tolerance, redundancy, and hardware-software integration.*
