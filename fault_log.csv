@@ -1,0 +1,11 @@
+timestamp,event_type,severity,message
+538,SENSOR_FAULT,WARNING,"Sensor fault reported."
+539,SENSOR_FAULT,WARNING,"Sensor fault reported."
+540,SENSOR_FAULT,WARNING,"Sensor fault reported."
+541,SENSOR_FAULT,WARNING,"Sensor fault reported."
+542,SENSOR_FAULT,WARNING,"Sensor fault reported."
+543,SENSOR_FAULT,WARNING,"Sensor fault reported."
+544,SENSOR_FAULT,WARNING,"Sensor fault reported."
+545,RECOVERY,INFO,"Controller recovery approved."
+546,CONTROLLER_FAILURE,CRITICAL,"Controller entered critical failure mode."
+547,FAILOVER,CRITICAL,"Primary failed. Switched to backup controller."

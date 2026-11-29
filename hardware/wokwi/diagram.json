@@ -1,0 +1,63 @@
+
+{
+  "version": 1,
+  "author": "Fault Tolerant Controller",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -20,
+      "left": 250,
+      "attrs": {
+        "value": "2048"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 150,
+      "left": 250,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 210,
+      "left": 250,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 150,
+      "left": 430,
+      "attrs": {
+        "color": "blue",
+        "label": "PRIMARY FAILURE"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:3V3", "pot1:VCC", "red", []],
+    ["esp:GND.1", "pot1:GND", "black", []],
+    ["esp:D34", "pot1:SIG", "green", []],
+    ["esp:D2", "led1:A", "green", []],
+    ["led1:C", "r1:1", "black", []],
+    ["r1:2", "esp:GND.1", "black", []],
+    ["esp:D25", "btn1:1.l", "blue", []],
+    ["esp:GND.1", "btn1:2.l", "black", []]
+  ],
+  "dependencies": {}
+}
