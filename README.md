@@ -94,11 +94,11 @@ Explore the circuit, monitoring dashboard, and simulation results.
 
 ### ESP32 Circuit
 
-![Wokwi ESP32 Circuit](media/wokwi_circuit.png)
+![Wokwi ESP32 Circuit](media/wokwi_circuit.png.png)
 
 ### Monitoring Dashboard
 
-![Streamlit Dashboard](media/dashboard.png)
+![Streamlit Dashboard](media/dashboard.png.jpeg)
 
 ### Live Project Demonstration
 
